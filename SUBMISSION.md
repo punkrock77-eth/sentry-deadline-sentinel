@@ -19,7 +19,7 @@ OpenRouter) or fully local on Ollama. Code (MIT):
 https://github.com/punkrock77-eth/sentry-deadline-sentinel
 
 Demo (70s, real run, v1 vs v2):
-https://github.com/punkrock77-eth/sentry-deadline-sentinel/blob/main/docs/demo/deadline-sentinel-sentry-demo.mp4
+https://github.com/punkrock77-eth/sentry-deadline-sentinel/blob/master/docs/demo/deadline-sentinel-sentry-demo.mp4
 
 ## How I Traced My Agent with Sentry
 
