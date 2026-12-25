@@ -16,13 +16,13 @@ Two modes, same task, so the traces can be diffed in Sentry:
 Tracing: manual Sentry Agent Tracing instrumentation (sentry-sdk 3.x).
 One run = one trace:
   invoke_agent DeadlineSentinel        gen_ai.invoke_agent
-  ├── chat qwen2.5:1.5b                gen_ai.chat
+  ├── chat <model>                gen_ai.chat
   ├── execute_tool urgency_report      gen_ai.execute_tool
-  ├── chat qwen2.5:1.5b                gen_ai.chat
+  ├── chat <model>                gen_ai.chat
   └── ...
 
 Set SENTRY_DSN to send traces to Sentry. Without it the agent still runs
-and prints the span tree locally.
+and prints per-run token totals locally.
 """
 import argparse
 import json

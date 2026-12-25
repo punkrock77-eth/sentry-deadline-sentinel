@@ -37,6 +37,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 
 # Hosted free model (OpenRouter):
 OPENROUTER_API_KEY=sk-or-... AGENT_PROVIDER=openrouter \
+  AGENT_MODEL=nvidia/nemotron-3.5-lightning:free \
   .venv/bin/python src/agent.py --mode both
 
 # Or fully local with Ollama:
@@ -46,6 +47,7 @@ AGENT_MODEL=llama3.2:1b .venv/bin/python src/agent.py --mode both
 # Send traces to Sentry (free Developer plan includes Agent Tracing):
 SENTRY_DSN=https://...@...ingest.sentry.io/... \
   OPENROUTER_API_KEY=sk-or-... AGENT_PROVIDER=openrouter \
+  AGENT_MODEL=nvidia/nemotron-3.5-lightning:free \
   .venv/bin/python src/agent.py --mode both
 ```
 
@@ -70,5 +72,7 @@ OPENROUTER_API_KEY=sk-or-... .venv/bin/python verify_trace.py
   charged to model latency.
 - `sentry_sdk.flush()` at the end of a CLI run, or spans never leave.
 
-Deadlines live in `data/deadlines.json`. Demo video:
+`data/deadlines.json` is the 20 Dec 2026 snapshot used for the measured
+v1/v2 run, kept unchanged so the token numbers reproduce; it is not a
+live portfolio. Demo video:
 `docs/demo/deadline-sentinel-sentry-demo.mp4`. MIT license.

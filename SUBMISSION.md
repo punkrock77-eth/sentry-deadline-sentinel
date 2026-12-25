@@ -38,8 +38,9 @@ invoke_agent DeadlineSentinel        gen_ai.invoke_agent
 plus input/output messages. `execute_tool` spans carry
 `gen_ai.tool.name`, arguments, and result; a failed tool sets error
 status and `error.type`. Each run gets a conversation ID via
-`sentry_sdk.ai.set_conversation_id(...)`, so v1 and v2 show up as
-separate conversations under Explore → Agents, ready to diff.
+`sentry_sdk.ai.set_conversation_id(...)`, so v1 and v2 runs land as
+separate conversations under Explore → Agents, ready to diff once traces
+are sent with a DSN.
 
 [SCREENSHOT: Agents overview, v1 vs v2 conversations]
 [SCREENSHOT: v1 trace waterfall, second chat span input tokens]
@@ -76,6 +77,8 @@ instrumentation without a Sentry account.
 
 ## Bonus
 
-Conversations: v1/v2 runs are separate conversations in Explore →
-Agents, which is how the token diff above was read. Wasted tokens: the
+Conversations: each run gets its own conversation ID, so v1 and v2 land
+as separate conversations in Explore → Agents when traces are sent with
+a DSN. The token diff above was read from the provider usage fields in
+the local run and cross-checked with `verify_trace.py`. Wasted tokens: the
 raw-file dump was exactly that — see the table.
